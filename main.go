@@ -1,8 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+
+	"github.com/rzxmiko/assignment1/library"
+)
 
 func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+	l := library.NewLibrary()
 	for {
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
@@ -10,13 +18,12 @@ func main() {
 		fmt.Println("4. Bank")
 		fmt.Println("0. Exit")
 
-		var choice string
-		fmt.Scan(&choice)
-		fmt.Println("You selected:", choice)
+		scanner.Scan()
+		choice := scanner.Text()
 
 		switch choice {
 		case "1":
-			fmt.Println("Library")
+			l.Menu(scanner)
 		case "2":
 			fmt.Println("Shapes")
 		case "3":
@@ -24,7 +31,6 @@ func main() {
 		case "4":
 			fmt.Println("Bank")
 		case "0":
-			fmt.Println("Exit")
 			return
 		default:
 			fmt.Println("Invalid choice. Please select a valid option.")
