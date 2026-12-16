@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/rzxmiko/assignment1/company"
 	"github.com/rzxmiko/assignment1/library"
 	"github.com/rzxmiko/assignment1/shapes"
 )
@@ -28,7 +29,7 @@ func main() {
 		case "2":
 			shapes.Run()
 		case "3":
-			fmt.Println("Company")
+			company.Run()
 		case "4":
 			fmt.Println("Bank")
 		case "0":
