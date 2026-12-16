@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/rzxmiko/assignment1/bank"
 	"github.com/rzxmiko/assignment1/company"
 	"github.com/rzxmiko/assignment1/library"
 	"github.com/rzxmiko/assignment1/shapes"
@@ -13,6 +14,7 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	l := library.NewLibrary()
+	account := bank.NewBankAccount("KZ009", "Dilara")
 	for {
 		fmt.Println("1. Library")
 		fmt.Println("2. Shapes")
@@ -31,7 +33,7 @@ func main() {
 		case "3":
 			company.Run()
 		case "4":
-			fmt.Println("Bank")
+			account.Menu(scanner)
 		case "0":
 			return
 		default:
