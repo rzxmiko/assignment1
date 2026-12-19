@@ -1,3 +1,28 @@
+## DECISIONS – Assignment Questions
+
+### 1. Why does Library use a map and BankAccount use a slice?
+
+In library/library.go, I use map[string]Book as I can easily search for a book by ID and see whether it is already there when adding a book. In bank/bank.go, I use slice ([]string) for transactions to keep them in order. If I use slice for books, search will take longer; if I use map for transactions, it will be difficult to maintain the order.
+
+### 2. Which method needs a pointer receiver and why?
+
+In bank/bank.go, Deposit needs a pointer receiver (*BankAccount) as it modifies balance and transaction list. Otherwise, Go will create a copy of BankAccount and modify the copy. I tested it by changing Deposit to value receiver and adding 50: balance was still 0.00 and history remained empty; then I changed it back. Withdraw requires pointer receiver for the same reason.
+
+### 3. How does Company print different employees using one interface?
+
+In company/company.go, FullTimeEmployee and PartTimeEmployee implement Employee by having GetDetails() string method. I store them in map[uint64]Employee in Company. Every Employee value in map keeps its original struct type, so calling GetDetails() will call corresponding method automatically.
+
+### 4. How would you list available books in the order they were added?
+
+In library/library.go, I would add bookOrder []string slice in Library. In AddBook, after verifying ID is unique, I would append b.ID to bookOrder. In ListAvailableBooks, I would iterate through bookOrder, get book by ID from the map and check whether it is borrowed. It allows me to keep books' order while keeping search fast.
+
+### 5. What did you find during the checkpoint and what did you change?
+
+I completed the checkpoint independently to check my work and write down about it here. Main menu, library errors, 3-4-5 triangle in shapes and bank checks work fine, so I didn't need to change anything. Extra questions helped me realize I need to revise pointer receivers and append before the quiz, so I added notes to this file.
+
+
+
+
 ## Checkpoint – week 2 practice, 17.12.2026
 
 Dilara, SE-2506. On my own (no partner): I wrote my answers first and checked them against my own code.

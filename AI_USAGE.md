@@ -1,11 +1,11 @@
-### AI Usage
+I used AI (Claude and Gemini) as a tutor and guide while working on assignment1. It helped me plan the work step by step, review my code, and understand the errors. I then ran, tested and studied every part, and I am preparing to explain all of it at the defence.
 
-I used AI(Gemini, Claude) as a helper while working on `assignment1`.
+library/library.go and bank/bank.go: I wrote the structs and methods myself. AI reviewed them, pointed out mistakes (for example a missing import, a wrong field name, a wrong return in GetBalance) and explained how maps, copies of values and pointer receivers work.
 
-- **library and bank:** I wrote the structs and methods myself. When something didn't work, AI helped me find mistakes and understand how maps, pointer receivers, and `slices/append` work.
-- **main.go and menu.go:** I wrote part of the menu myself. AI helped me connect the packages and understand how `library`, `shapes`, `company`, and `bank` work together, as well as how the calls and `*bufio.Scanner` work.
-- **shapes and company:** AI helped me understand how to use interfaces like `Shape` and `Employee`, and how `map[uint64]Employee` works. I wrote and tested the code myself.
-- **Errors and bugs:** When I got errors, AI helped me understand them, find typos, and fix problems.
-- **README.md:** AI helped me organize the text and better understand the assignment requirements.
+library/menu.go, bank/menu.go and main.go: AI helped me write the menu code with bufio.Scanner. I typed it in, fixed the errors, and tested it.
 
-I made the final decisions and ran and tested the project myself.
+shapes/shapes.go and company/company.go: AI provided the code and explained how interfaces work. I ran, tested and studied it.
+
+README.md: AI helped me when i write it and organize the text. The sample session is the real output of my program.
+
+I ran and tested all exercises myself.
